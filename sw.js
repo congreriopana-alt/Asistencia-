@@ -23,7 +23,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k.startsWith('elrio-v') && k !== CACHE)  /* solo las de esta app: no borrar las de las otras apps del mismo sitio */.map(k => caches.delete(k)))
     )
   );
   self.clients.claim();
